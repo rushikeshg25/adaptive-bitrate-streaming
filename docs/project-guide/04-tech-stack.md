@@ -4,7 +4,7 @@
 
 | Language or runtime | Version | Pinned at |
 | --- | --- | --- |
-| Go | `1.24.6` module directive | [go.mod:3](../../server/go.mod#L3) |
+| Go | `1.26.0` module directive | [go.mod:3](../../server/go.mod#L3) |
 | TypeScript | `~5.9.3` declared range | [package.json:33](../../web/package.json#L33) |
 | Browser JavaScript | ES2022 compilation target and DOM libraries; browser versions unspecified | [tsconfig.app.json:4](../../web/tsconfig.app.json#L4) |
 | Node.js / npm | Runtime/package-manager versions not pinned by package.json; Node type definitions are `^24.10.1`, which is not a Node runtime pin | [package.json:25](../../web/package.json#L25) |
@@ -16,7 +16,7 @@ Versions below are manifest declarations, not claims about a particular installe
 
 | Library | Version | Used for | Manifest and usage |
 | --- | --- | --- | --- |
-| Fiber v2 | `v2.52.10` | HTTP routes, completed-media file responses, middleware and multipart storage. | [go.mod:6](../../server/go.mod#L6), [main.go:25](../../server/main.go#L25) |
+| Fiber v2 | `v2.52.16` | HTTP routes, completed-media file responses, middleware and multipart storage. | [go.mod:6](../../server/go.mod#L6), [main.go:25](../../server/main.go#L25) |
 | Google UUID | `v1.6.0` | Independent server-generated video IDs. | [go.mod:7](../../server/go.mod#L7), [upload.go:113](../../server/handlers/upload.go#L113) |
 | React / React DOM | `^19.2.0` each | Hooks, component UI and StrictMode mounting. | [package.json:17](../../web/package.json#L17), [main.tsx:6](../../web/src/main.tsx#L6) |
 | Axios | `^1.13.3` | Multipart/JSON HTTP requests, progress reporting and AbortSignal support. | [package.json:14](../../web/package.json#L14), [FileUpload.tsx:65](../../web/src/components/FileUpload.tsx#L65) |
@@ -40,7 +40,7 @@ No container/deployment manifest or CI workflow is present in the inspected 31-f
 
 | Tool | Role | Configured at |
 | --- | --- | --- |
-| Make | Install, build and run both projects; `clean` also deletes video and chunk data. | [Makefile:10](../../Makefile#L10), [Makefile:33](../../Makefile#L33) |
+| Make | Install, build and run both projects; `clean` preserves video and chunk data. | [Makefile:10](../../Makefile#L10), [Makefile:33](../../Makefile#L33) |
 | Vite `^7.2.4` | Dev server, production bundle and preview. | [package.json:7](../../web/package.json#L7), [package.json:35](../../web/package.json#L35) |
 | React Vite plugin `^5.1.1` | React build/development transformation. | [package.json:28](../../web/package.json#L28), [vite.config.ts:7](../../web/vite.config.ts#L7) |
 | TypeScript project build | Check browser and Vite config projects before bundling. | [package.json:8](../../web/package.json#L8), [tsconfig.json:3](../../web/tsconfig.json#L3) |
