@@ -29,9 +29,7 @@ run-web:
 dev:
 	make run-server & make run-web
 
-# Clean up build artifacts and temporary files
+# Clean build outputs only. Preserve media and uploads in progress.
 clean:
 	rm -rf $(SERVER_DIR)/bin
-	rm -rf $(SERVER_DIR)/videos/*
-	rm -rf $(SERVER_DIR)/temp_chunks/*
 	rm -rf $(WEB_DIR)/dist

@@ -64,7 +64,7 @@ These choices are grounded in the inspected code. Rationale is labeled as inferr
 - **The UI does not contain a video list:** The timeout error suggests checking one later, but App only renders the current preview and upload form ([FileUpload.tsx:126](../../web/src/components/FileUpload.tsx#L126), [App.tsx:19](../../web/src/App.tsx#L19)).
 - **The committed metadata is not playable sample media:** Completed fixture records exist without corresponding media in this checkout; recovery only touches Processing records ([metadata.json](../../server/videos/metadata.json#L1), [metadata.go:93](../../server/utils/metadata.go#L93)).
 - **Working directory changes storage:** Starting `server/bin/server` from the repository root stores data relative to the root. Follow the Makefile's `cd server` convention ([Makefile:22](../../Makefile#L22), [metadata.go:19](../../server/utils/metadata.go#L19)).
-- **`make clean` deletes uploaded data:** It removes `server/videos/*` and `server/temp_chunks/*` as well as build output ([Makefile:33](../../Makefile#L33)).
+- `make clean` removes build artifacts only. Uploaded videos and in-progress chunks are preserved.
 - **Tests are not exhaustive playback certification:** Real encoding coverage uses one short silent clip; handler tests stub the transcode function. Audio, busy admission, shutdown and browser playback have no corresponding behavioral tests in the inspected test files ([video_test.go:13](../../server/utils/video_test.go#L13), [upload_test.go:60](../../server/handlers/upload_test.go#L60)).
 
 ## Conventions

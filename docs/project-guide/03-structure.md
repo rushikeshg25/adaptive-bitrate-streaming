@@ -5,7 +5,7 @@
 The Go module is self-contained in `server/`, while `web/` owns a separately built React client. Most behavior resides in one HTTP handler file, two utility files and two browser components; the root Makefile only coordinates commands ([Makefile](../../Makefile#L10)). Storage follows the server's working directory ([main.go](../../server/main.go#L59)).
 
 ```text
-Makefile                 install, build, run and destructive clean targets
+Makefile                 install, build, run and clean targets
 README.md                public usage and limits
 V1.md                    acceptance contract
 HISTORY.md               delivery chronology and historical verification
@@ -28,7 +28,7 @@ web/
 
 | File | Responsibility | Key exports | Called by |
 | --- | --- | --- | --- |
-| [Makefile](../../Makefile#L1) | Installs dependencies, builds both halves, starts development processes and removes outputs/data. | `all`, `install`, `build`, `run-server`, `run-web`, `dev`, `clean` | Developer invoking make |
+| [Makefile](../../Makefile#L1) | Installs dependencies, builds both halves, starts development processes and removes build outputs. | `all`, `install`, `build`, `run-server`, `run-web`, `dev`, `clean` | Developer invoking make |
 | [README.md](../../README.md#L1) | Public run instructions, API contract and operational limits. | Documentation | Developers/operators |
 | [V1.md](../../V1.md#L1) | Scope and executable acceptance expectations. | Documentation | Delivery and review |
 | [HISTORY.md](../../HISTORY.md#L1) | Evidence-linked chronology and previous verification. | Documentation | Maintainers |

@@ -32,7 +32,7 @@ npm ci
 npm run dev
 ```
 
-Prerequisites: Go matching the [1.24.6 module directive](../../server/go.mod#L3), Node/npm compatible with the [Vite toolchain](../../web/package.json#L35), and `ffmpeg`/`ffprobe` on PATH with H.264/libx264 and AAC support ([commands](../../server/utils/video.go#L24)). Node and FFmpeg versions are not pinned. No application environment variables are read by the inspected entry points: port 3000, working-directory-relative storage and the browser API origin are hardcoded ([server](../../server/main.go#L39), [client](../../web/src/components/FileUpload.tsx#L65)). Run the server from `server/` so it uses the intended data directories.
+Prerequisites: Go matching the [1.26.0 module directive](../../server/go.mod#L3), Node/npm compatible with the [Vite toolchain](../../web/package.json#L35), and `ffmpeg`/`ffprobe` on PATH with H.264/libx264 and AAC support ([commands](../../server/utils/video.go#L24)). Node and FFmpeg versions are not pinned. No application environment variables are read by the inspected entry points: port 3000, working-directory-relative storage and the browser API origin are hardcoded ([server](../../server/main.go#L39), [client](../../web/src/components/FileUpload.tsx#L65)). Run the server from `server/` so it uses the intended data directories.
 
 Verification commands, also recorded in the [root README](../../README.md#L27):
 
